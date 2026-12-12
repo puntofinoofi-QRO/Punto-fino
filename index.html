@@ -1,282 +1,1563 @@
 <!DOCTYPE html>
-<html lang="es-MX" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PUNTO FINO | Instalaciones Residenciales de Alta Gama en Querétaro</title>
-  <meta name="description" content="Electricidad residencial, domótica, montaje de pantallas, plomería de precisión y persianas en fraccionamientos de Querétaro. Cotización rápida por WhatsApp." />
-
-  <!-- Tipografías -->
+  <title>PUNTO FINO | Instalaciones y Acabados Residenciales en Querétaro</title>
+  <meta name="description" content="Instalaciones residenciales con acabado impecable en Querétaro: electricidad, domótica, montaje de pantallas, plomería y persianas. Cotiza por WhatsApp." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              dark: '#0B1120',
-              navy: '#111827',
-              slate: '#1E293B',
-              gold: '#D4AF37',
-              goldLight: '#F3E5AB',
-              accent: '#2563EB',
-            }
-          },
-          boxShadow: {
-            card: '0 10px 30px -10px rgba(11, 17, 32, 0.08)',
-            elevated: '0 20px 45px -12px rgba(11, 17, 32, 0.16)',
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .glass-nav {
-      background: rgba(11, 17, 32, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+    :root {
+      --bg-dark: #090b0f;
+      --bg-dark-elevated: #11151d;
+      --bg-dark-card: #151a24;
+      --bg-light: #f7f7f5;
+      --bg-white: #ffffff;
+      --gold: #eab308;
+      --gold-hover: #facc15;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --text-dark: #0f172a;
+      --text-muted-dark: #475569;
+      --text-light: #f8fafc;
+      --text-muted-light: #94a3b8;
+      --border-dark: rgba(255, 255, 255, 0.09);
+      --border-light: #e2e8f0;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --container: 1160px;
     }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* HEADER OSCURO */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      color: var(--text-light);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #090b0f;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: grid;
+      place-items: center;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 9px 14px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #090b0f;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .btn-dark-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-dark-outline:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .cart-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #090b0f;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: inline-grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      padding: 12px 18px 16px;
+      border-top: 1px solid var(--border-dark);
+      background: #0d1017;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-drawer a {
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      padding: 4px 0;
+    }
+
+    /* HERO OSCURO COMPACTO */
+    .hero-dark {
+      background: radial-gradient(circle at 80% 15%, rgba(234, 179, 8, 0.12), transparent 45%),
+                  linear-gradient(180deg, #090b0f 0%, #0d1118 100%);
+      color: var(--text-light);
+      padding: 28px 0 34px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
     .hero-grid {
-      background-image:
-        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.14), transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(37, 99, 235, 0.14), transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted-light);
+      max-width: 560px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pillars-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .pillar-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .pillar-box {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 1px solid rgba(234, 179, 8, 0.55);
+      background: rgba(234, 179, 8, 0.12);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    .pillar-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted-light);
+      line-height: 1.35;
+    }
+
+    /* COTIZADOR EXPRESS INTEGRADO */
+    .express-card {
+      background: var(--bg-dark-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .express-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .express-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .express-badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .express-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .express-steps {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted-light);
+      margin-bottom: 14px;
+    }
+
+    .express-steps li::before {
+      content: "• ";
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .express-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+      flex-wrap: wrap;
+    }
+
+    .express-phone-label {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted-light);
+    }
+
+    .express-phone-num {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* SECCIONES CLARAS COMPACTAS */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-white {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-header-compact {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: clamp(1.35rem, 3.8vw, 2rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted-dark);
+      max-width: 580px;
+    }
+
+    /* FILTROS COMPACTOS */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-chip:hover {
+      border-color: #94a3b8;
+    }
+
+    .filter-chip.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    /* TARJETAS COMPACTAS DE SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-card.selected {
+      border-color: #ca8a04;
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+    }
+
+    .service-media {
+      position: relative;
+      height: 148px;
+      background: #1e293b;
+    }
+
+    .service-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .service-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 11, 15, 0.84);
+      color: #f8fafc;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .service-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .service-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #b45309;
+    }
+
+    .service-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+      line-height: 1.42;
+    }
+
+    .service-points {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 0.77rem;
+      color: #334155;
+      margin-top: 2px;
+      margin-bottom: 6px;
+    }
+
+    .service-points li::before {
+      content: "✓ ";
+      color: #ca8a04;
+      font-weight: 700;
+    }
+
+    .service-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .service-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .service-btn.is-added {
+      background: var(--gold);
+      border-color: #ca8a04;
+      color: #090b0f;
+    }
+
+    /* METODOLOGÍA EN 2 COLUMNAS COMPACTAS */
+    .steps-grid-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-card-compact {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-card-compact:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #090b0f;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .step-card-compact h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .step-card-compact p {
+      font-size: 0.78rem;
+      color: var(--text-muted-dark);
+      line-height: 1.42;
+    }
+
+    /* COBERTURA ZONAS QUERÉTARO */
+    .zones-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .zones-box h3 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .zones-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted-dark);
+      margin-bottom: 12px;
+    }
+
+    .zones-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .zone-tag {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* PREGUNTAS FRECUENTES COMPACTAS */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item p {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted-dark);
+      line-height: 1.45;
+    }
+
+    /* SECCIÓN COTIZACIÓN FINAL OSCURA */
+    .quote-section {
+      background: linear-gradient(180deg, #0b0e14 0%, #090b0f 100%);
+      color: var(--text-light);
+      padding: 40px 0 46px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .quote-info-box {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .quote-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .quote-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quote-meta-row small {
+      display: block;
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted-light);
+    }
+
+    .quote-meta-row strong {
+      font-size: 0.88rem;
+      color: #ffffff;
+    }
+
+    .selected-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(234, 179, 8, 0.45);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .selected-box h4 {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .selected-empty {
+      font-size: 0.78rem;
+      color: var(--text-muted-light);
+    }
+
+    .selected-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .selected-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      color: #fef08a;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .selected-chip button {
+      background: none;
+      border: none;
+      color: #fef08a;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .quote-form-card {
+      background: #ffffff;
+      color: var(--text-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.86rem;
+    }
+
+    .field-control:focus {
+      outline: none;
+      border-color: #ca8a04;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.2);
+    }
+
+    textarea.field-control {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-label {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+
+    .preview-text {
+      font-size: 0.78rem;
+      color: #1e293b;
+      white-space: pre-line;
+      line-height: 1.4;
+    }
+
+    .form-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    .btn-navy {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      background: #1e293b;
+    }
+
+    .copy-feedback {
+      font-size: 0.75rem;
+      color: #15803d;
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #06080b;
+      color: var(--text-muted-light);
+      padding: 20px 0;
+      border-top: 1px solid var(--border-dark);
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .site-footer strong {
+      color: #ffffff;
+    }
+
+    .site-footer a {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* RESPONSIVE ESCRITORIO */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .hero-dark {
+        padding: 40px 0 46px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+      }
+
+      .pillars-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .section-header-compact {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+
+      .steps-grid-2col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .step-card-compact:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+
+      .quote-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 24px;
+      }
+
+      .form-actions {
+        grid-template-columns: 1fr 1fr;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-gold selection:text-brand-dark">
+<body>
 
-  <!-- Barra Superior / Navegación -->
-  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logotipo -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-gold to-amber-600 flex items-center justify-center text-brand-dark font-display font-extrabold text-lg shadow-md group-hover:scale-105 transition">
-          PF
-        </div>
-        <div class="leading-tight">
-          <span class="block font-display font-extrabold text-white tracking-wider text-lg">PUNTO FINO</span>
-          <span class="block text-[11px] uppercase tracking-[0.18em] text-brand-gold/90 font-medium">Querétaro Residencial</span>
-        </div>
+  <!-- ENCABEZADO -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">PF</span>
+        <span class="brand-text">
+          <span class="brand-name">PUNTO FINO</span>
+          <span class="brand-sub">Querétaro Residencial</span>
+        </span>
       </a>
 
-      <!-- Navegación Desktop -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-        <a href="#servicios" class="hover:text-brand-gold transition">Servicios</a>
-        <a href="#proceso" class="hover:text-brand-gold transition">Nuestro trabajo</a>
-        <a href="#preguntas" class="hover:text-brand-gold transition">Preguntas</a>
-        <a href="#contacto" class="hover:text-brand-gold transition">Contacto</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#proceso">Nuestro trabajo</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#cotizar">Contacto</a>
       </nav>
 
-      <!-- CTA Principal Desktop -->
-      <div class="hidden md:flex items-center gap-3">
-        <a href="#contacto" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-dark font-semibold text-sm transition shadow-lg shadow-amber-500/15">
-          <i data-lucide="calculator" class="w-4 h-4"></i>
-          <span>Cotizar</span>
-          <span id="nav-quote-count" class="ml-0.5 px-2 py-0.5 text-xs font-bold rounded-full bg-brand-dark text-brand-gold">0</span>
+      <div class="header-actions">
+        <a href="#cotizar" class="btn btn-gold">
+          Cotizar
+          <span class="cart-pill" id="headerCount">0</span>
         </a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
       </div>
-
-      <!-- Botón Menú Móvil -->
-      <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl text-slate-200 hover:bg-white/10 transition">
-        <i data-lucide="menu" class="w-6 h-6"></i>
-      </button>
     </div>
 
-    <!-- Menú Móvil -->
-    <div id="mobile-menu" class="hidden md:hidden bg-brand-dark border-t border-white/10 px-4 py-5 space-y-3">
-      <a href="#servicios" class="block py-2 text-slate-200 hover:text-brand-gold font-medium">Servicios</a>
-      <a href="#proceso" class="block py-2 text-slate-200 hover:text-brand-gold font-medium">Nuestro trabajo</a>
-      <a href="#preguntas" class="block py-2 text-slate-200 hover:text-brand-gold font-medium">Preguntas</a>
-      <a href="#contacto" class="block py-2 text-slate-200 hover:text-brand-gold font-medium">Contacto</a>
-      <a href="#contacto" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-gold text-brand-dark font-semibold text-sm">
-        <i data-lucide="message-circle" class="w-4 h-4"></i>
-        <span>Armar cotización por WhatsApp</span>
-      </a>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Nuestro trabajo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#cotizar">Contacto y cotización</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 hero-grid bg-brand-dark text-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 space-y-7">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-brand-gold/30 text-brand-gold text-xs font-semibold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            ATENCIÓN EN FRACCIONAMIENTOS DE QUERÉTARO
-          </div>
+  <!-- PORTADA OSCURA + COTIZADOR EXPRESS -->
+  <section class="hero-dark">
+    <div class="container">
+      <div class="eyebrow-pill">
+        <span class="eyebrow-dot"></span>
+        Atención en fraccionamientos de Querétaro
+      </div>
 
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight leading-[1.1]">
-            Instalaciones residenciales con <span class="text-brand-gold">acabado impecable</span> y sin improvisaciones.
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">
+            Instalaciones residenciales con <span>acabado impecable</span> y sin improvisaciones.
           </h1>
-
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          <p class="hero-desc">
             Coordinamos especialistas en electricidad, domótica, montaje de pantallas, plomería y persianas para tu hogar. Puntualidad, protección de áreas y cotización clara antes de iniciar.
           </p>
 
-          <div class="flex flex-wrap items-center gap-4 pt-1">
-            <a href="#servicios" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-dark font-bold text-sm sm:text-base transition shadow-xl shadow-amber-500/20">
-              <span>Explorar servicios</span>
-              <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
-            </a>
-            <a href="https://wa.me/5214424262346?text=Hola%20Punto%20Fino%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20instalaciones%20en%20Quer%C3%A9taro." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm sm:text-base transition">
-              <i data-lucide="message-circle" class="w-5 h-5 text-emerald-400"></i>
-              <span>WhatsApp directo</span>
+          <div class="hero-cta-row">
+            <a href="#servicios" class="btn btn-gold">Explorar servicios</a>
+            <a href="https://wa.me/524424262346?text=Hola%20PUNTO%20FINO%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20instalaciones%20en%20Quer%C3%A9taro." target="_blank" rel="noopener" class="btn btn-dark-outline">
+              WhatsApp directo
             </a>
           </div>
 
-          <!-- Pilares de confianza -->
-          <div class="grid sm:grid-cols-3 gap-4 pt-6 border-t border-white/10">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
+          <div class="pillars-strip">
+            <div class="pillar-item">
+              <span class="pillar-box">✓</span>
               <div>
-                <p class="font-semibold text-sm text-white">Técnicos verificados</p>
-                <p class="text-xs text-slate-400 mt-0.5">Especialistas por oficio y protocolo.</p>
+                <strong>Técnicos verificados</strong>
+                <span>Especialistas por oficio y protocolo.</span>
               </div>
             </div>
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="sparkles" class="w-5 h-5"></i>
-              </div>
+            <div class="pillar-item">
+              <span class="pillar-box">✓</span>
               <div>
-                <p class="font-semibold text-sm text-white">Acabado limpio y nivelado</p>
-                <p class="text-xs text-slate-400 mt-0.5">Cuidado de muros, pisos y cableado.</p>
+                <strong>Acabado limpio y nivelado</strong>
+                <span>Cuidado de muros, pisos y cableado.</span>
               </div>
             </div>
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-gold/15 text-brand-gold flex items-center justify-center shrink-0 mt-0.5">
-                <i data-lucide="file-check-2" class="w-5 h-5"></i>
-              </div>
+            <div class="pillar-item">
+              <span class="pillar-box">✓</span>
               <div>
-                <p class="font-semibold text-sm text-white">Cotización transparente</p>
-                <p class="text-xs text-slate-400 mt-0.5">Alcances claros antes de agendar.</p>
+                <strong>Cotización transparente</strong>
+                <span>Alcances claros antes de agendar.</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Tarjeta lateral de resumen -->
-        <div class="lg:col-span-5">
-          <div class="rounded-2xl bg-brand-navy/90 border border-white/10 p-6 sm:p-7 shadow-elevated space-y-6">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4">
-              <div>
-                <span class="text-xs uppercase tracking-widest text-brand-gold font-semibold">Cotizador Express</span>
-                <h2 class="font-display text-xl font-bold text-white mt-0.5">Arma tu paquete en segundos</h2>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-semibold">Respuesta ágil</span>
-            </div>
-
-            <ul class="space-y-3.5 text-sm text-slate-300">
-              <li class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
-                <span>Selecciona uno o varios servicios del catálogo.</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
-                <span>Indica tu fraccionamiento y horario preferido.</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-gold shrink-0"></i>
-                <span>Envía el resumen listo directo a nuestro WhatsApp.</span>
-              </li>
-            </ul>
-
-            <div class="rounded-xl bg-white/5 border border-white/10 p-4 flex items-center justify-between">
-              <div>
-                <p class="text-xs text-slate-400">Línea directa Querétaro</p>
-                <p class="font-display font-bold text-white text-base tracking-wide">442 426 2346</p>
-              </div>
-              <a href="#contacto" class="px-4 py-2 rounded-lg bg-brand-gold hover:bg-amber-400 text-brand-dark font-semibold text-xs transition">
-                Ir al formulario
-              </a>
-            </div>
+        <!-- TARJETA COTIZADOR EXPRESS -->
+        <aside class="express-card" aria-label="Cotizador express">
+          <div class="express-top">
+            <span class="express-kicker">Cotizador Express</span>
+            <span class="express-badge">Respuesta ágil</span>
           </div>
-        </div>
+          <h2>Arma tu paquete en segundos</h2>
+          <ul class="express-steps">
+            <li>Selecciona uno o varios servicios del catálogo.</li>
+            <li>Indica tu fraccionamiento y horario preferido.</li>
+            <li>Envía el resumen listo directo a nuestro WhatsApp.</li>
+          </ul>
+          <div class="express-footer-bar">
+            <div>
+              <span class="express-phone-label">WhatsApp Querétaro</span>
+              <span class="express-phone-num">442 426 2346</span>
+            </div>
+            <a href="#cotizar" class="btn btn-gold">Ir al formulario</a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- Catálogo de Servicios -->
-  <section id="servicios" class="py-20 lg:py-28">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="max-w-2xl">
-          <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Catálogo de Especialidades</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">
-            Servicios pensados para residencias y hogares modernos
-          </h2>
-          <p class="text-slate-600 mt-3 text-base">
+  <!-- CATÁLOGO DE SERVICIOS COMPACTO -->
+  <section class="section section-white" id="servicios">
+    <div class="container">
+      <div class="section-header-compact">
+        <div>
+          <div class="section-kicker">Catálogo de especialidades</div>
+          <h2 class="section-title">Servicios pensados para residencias y hogares modernos</h2>
+          <p class="section-subtitle">
             Haz clic en los servicios que necesitas para agregarlos automáticamente a tu cotización.
           </p>
         </div>
 
-        <!-- Filtros por categoría -->
-        <div id="category-filters" class="flex flex-wrap gap-2">
-          <button type="button" data-category="todos" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-brand-dark text-white transition">
-            Todos
-          </button>
-          <button type="button" data-category="electricidad" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-dark transition">
-            Electricidad y Domótica
-          </button>
-          <button type="button" data-category="montaje" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-dark transition">
-            Montaje y Persianas
-          </button>
-          <button type="button" data-category="plomeria" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:border-brand-dark transition">
-            Plomería
-          </button>
+        <div class="filter-row" role="tablist" aria-label="Filtrar servicios">
+          <button type="button" class="filter-chip active" data-filter="todos">Todos</button>
+          <button type="button" class="filter-chip" data-filter="Electricidad y Domótica">Electricidad y Domótica</button>
+          <button type="button" class="filter-chip" data-filter="Montaje y Persianas">Montaje y Persianas</button>
+          <button type="button" class="filter-chip" data-filter="Plomería">Plomería</button>
         </div>
       </div>
 
-      <!-- Contenedor dinámico de tarjetas -->
-      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- 1 -->
+        <article class="service-card" data-category="Electricidad y Domótica" data-service="Electricidad Residencial">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=75" alt="Iluminación y acabados eléctricos residenciales" loading="lazy" />
+            <span class="service-cat-tag">Electricidad y Domótica</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Electricidad Residencial</h3>
+            <div class="service-sub">Iluminación, circuitos y tableros</div>
+            <p class="service-desc">Instalación y actualización eléctrica segura con acabados limpios y balanceo de cargas.</p>
+            <ul class="service-points">
+              <li>Contactos, apagadores y placas de diseño</li>
+              <li>Luminarias LED, arbotantes y ventiladores</li>
+              <li>Pastillas térmicas, centros de carga y tierra física</li>
+            </ul>
+            <button type="button" class="service-btn" data-toggle-service="Electricidad Residencial">+ Agregar a cotización</button>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="service-card" data-category="Montaje y Persianas" data-service="Montaje de Pantallas y Audio">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=75" alt="Montaje de pantalla y audio en sala residencial" loading="lazy" />
+            <span class="service-cat-tag">Montaje y Persianas</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Montaje de Pantallas y Audio</h3>
+            <div class="service-sub">Nivelación láser y cableado oculto</div>
+            <p class="service-desc">Fijación segura de pantallas de gran formato y barras de sonido en concreto, block o tablaroca.</p>
+            <ul class="service-points">
+              <li>Soportes fijos, inclinables o articulados</li>
+              <li>Barras de sonido y equipos de audio</li>
+              <li>Canalización estética y ocultamiento de cables</li>
+            </ul>
+            <button type="button" class="service-btn" data-toggle-service="Montaje de Pantallas y Audio">+ Agregar a cotización</button>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="service-card" data-category="Electricidad y Domótica" data-service="Domótica y Seguridad Smart Home">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=900&q=75" alt="Cerradura inteligente y domótica residencial" loading="lazy" />
+            <span class="service-cat-tag">Electricidad y Domótica</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Domótica y Seguridad Smart Home</h3>
+            <div class="service-sub">Control de acceso y automatización</div>
+            <p class="service-desc">Integración de cerraduras inteligentes y dispositivos conectados configurados para uso diario.</p>
+            <ul class="service-points">
+              <li>Cerraduras inteligentes biométricas y con código</li>
+              <li>Timbres con video y cámaras residenciales</li>
+              <li>Apagadores, contactos y escenas inteligentes</li>
+            </ul>
+            <button type="button" class="service-btn" data-toggle-service="Domótica y Seguridad Smart Home">+ Agregar a cotización</button>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="service-card" data-category="Plomería" data-service="Plomería Residencial">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=75" alt="Grifería y acabados de baño residencial" loading="lazy" />
+            <span class="service-cat-tag">Plomería</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Plomería Residencial</h3>
+            <div class="service-sub">Grifería, sanitarios y presión de agua</div>
+            <p class="service-desc">Instalación precisa de muebles de baño, grifería y corrección limpia de fugas.</p>
+            <ul class="service-points">
+              <li>Mezcladoras, monomandos y regaderas de diseño</li>
+              <li>Sanitarios, lavabos, tarjas y accesorios</li>
+              <li>Presurizadores, válvulas y revisión de fugas</li>
+            </ul>
+            <button type="button" class="service-btn" data-toggle-service="Plomería Residencial">+ Agregar a cotización</button>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="service-card" data-category="Montaje y Persianas" data-service="Persianas y Repisas Flotantes">
+          <div class="service-media">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=75" alt="Persianas y repisas flotantes en espacio moderno" loading="lazy" />
+            <span class="service-cat-tag">Montaje y Persianas</span>
+          </div>
+          <div class="service-body">
+            <h3 class="service-title">Persianas y Repisas Flotantes</h3>
+            <div class="service-sub">Fijación invisible y alineación exacta</div>
+            <p class="service-desc">Montaje nivelado de persianas, cortineros y carpintería ligera cuidando tus muros.</p>
+            <ul class="service-points">
+              <li>Persianas enrollables, sheer y blackout</li>
+              <li>Repisas flotantes con anclaje de alta carga</li>
+              <li>Espejos y cuadros de gran formato con láser</li>
+            </ul>
+            <button type="button" class="service-btn" data-toggle-service="Persianas y Repisas Flotantes">+ Agregar a cotización</button>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Metodología y Zonas de Cobertura -->
-  <section id="proceso" class="py-20 lg:py-28 bg-white border-y border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-2xl mb-14">
-        <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-700">Metodología de Trabajo</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2">
-          Cómo trabajamos en cada visita
-        </h2>
-        <p class="text-slate-600 mt-3 text-base">
-          Un proceso ordenado para evitar retrasos, sorpresas en el presupuesto o desorden en tu casa.
-        </p>
+  <!-- METODOLOGÍA EN 2 COLUMNAS + COBERTURA -->
+  <section class="section" id="proceso">
+    <div class="container">
+      <div class="section-header-compact">
+        <div>
+          <div class="section-kicker">Metodología de trabajo</div>
+          <h2 class="section-title">Cómo trabajamos en cada visita</h2>
+          <p class="section-subtitle">
+            Un proceso ordenado para evitar retrasos, sorpresas en el presupuesto o desorden en tu casa.
+          </p>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-8 mb-16">
-        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-7 shadow-card">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-dark text-brand-gold font-display font-bold text-sm">01</span>
-          <h3 class="font-display text-xl font-bold text-brand-dark mt-5">Diagnóstico y cotización</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2.5">
-            Revisamos tus requerimientos, medidas o fallas a partir de tu solicitud y definimos un alcance claro antes de ejecutar.
-          </p>
+      <div class="steps-grid-2col">
+        <div class="step-card-compact">
+          <span class="step-num">01</span>
+          <h3>Diagnóstico y cotización</h3>
+          <p>Revisamos tus requerimientos por WhatsApp o visita técnica, definimos materiales y enviamos un presupuesto claro en MXN.</p>
         </div>
 
-        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-7 shadow-card">
-          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-brand-dark text-brand-gold font-display font-bold text-sm">02</span>
-          <h3 class="font-display text-xl font-bold text-brand-dark mt-5">Ejecución limpia y puntual</h3>
-          <p class="text-slate-600 text-sm leading-relaxed mt-2.5">
-            Llegamos en el bloque acordado, protegemos superficies, nivelamos con precisión y cuidamos la estética de cada instalación.
-          </p>
+        <div class="step-card-compact">
+          <span class="step-num">02</span>
+          <h3>Ejecución limpia y puntual</h3>
+          <p>Llegamos en el bloque acordado, protegemos superficies, nivelamos con precisión y cuidamos la estética de cada instalación.</p>
         </div>
 
-        <div class="rounded-2xl bg-slate-50
+        <div class="step-card-compact">
+          <span class="step-num">03</span>
+          <h3>Pruebas y entrega garantizada</h3>
+          <p>Verificamos funcionamiento y conexiones contigo antes de retirarnos, dejando el área limpia y con garantía por escrito.</p>
+        </div>
+      </div>
+
+      <div class="zones-box">
+        <h3>Cobertura en zonas residenciales de Querétaro</h3>
+        <p>Atendemos fraccionamientos y residencias con acceso programado y cumplimiento de reglamentos internos.</p>
+        <div class="zones-chips">
+          <span class="zone-tag">Club Campestre</span>
+          <span class="zone-tag">El Campanario</span>
+          <span class="zone-tag">Juriquilla</span>
+          <span class="zone-tag">Zibatá</span>
+          <span class="zone-tag">Jurica</span>
+          <span class="zone-tag">Altozano</span>
+          <span class="zone-tag">Cumbres del Lago</span>
+          <span class="zone-tag">El Refugio</span>
+          <span class="zone-tag">Balvanera</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="section section-white" id="preguntas">
+    <div class="container">
+      <div class="section-header-compact">
+        <div>
+          <div class="section-kicker">Dudas comunes</div>
+          <h2 class="section-title">Preguntas frecuentes</h2>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>¿Cómo se calcula el costo de una instalación?</summary>
+          <p>Depende del tipo de muro (concreto, block o tablaroca), altura o complejidad del trabajo, número de piezas y si los materiales o soportes ya los tienes o los suministramos nosotros.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Trabajan dentro de fraccionamientos con control de acceso?</summary>
+          <p>Sí, coordinamos previamente datos del técnico, horario de ingreso y normativas internas de seguridad o mantenimiento en zonas residenciales de Querétaro.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué pasa si quiero cotizar más de un servicio en la misma visita?</summary>
+          <p>Puedes seleccionar varios servicios en el catálogo para agruparlos en una sola solicitud de cotización y optimizar tiempos de traslado y visita.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- COTIZADOR POR WHATSAPP -->
+  <section class="quote-section" id="cotizar">
+    <div class="container">
+      <div class="section-kicker">Solicita tu cotización</div>
+      <h2 class="section-title" style="color: #ffffff;">Agenda tu instalación en Querétaro</h2>
+      <p class="section-subtitle" style="color: var(--text-muted-light);">
+        Arma tu lista de servicios, elige tu zona y envía el resumen directo a nuestro WhatsApp para recibir disponibilidad y presupuesto.
+      </p>
+
+      <div class="quote-grid">
+        <div class="quote-info-box">
+          <div class="quote-meta-row">
+            <span class="quote-icon">✆</span>
+            <div>
+              <small>WhatsApp directo</small>
+              <strong>442 426 2346</strong>
+            </div>
+          </div>
+
+          <div class="quote-meta-row">
+            <span class="quote-icon">◔</span>
+            <div>
+              <small>Horario de atención</small>
+              <strong>Lunes a sábado · 8:30 a.m. a 6:30 p.m.</strong>
+            </div>
+          </div>
+
+          <div class="selected-box">
+            <h4>Servicios seleccionados (<span id="selectedCountLabel">0</span>)</h4>
+            <p class="selected-empty" id="selectedEmptyMsg">
+              Aún no seleccionas servicios del catálogo. Puedes elegir uno arriba o escribirnos directo.
+            </p>
+            <div class="selected-chips" id="selectedChips"></div>
+          </div>
+        </div>
+
+        <form class="quote-form-card" id="quoteForm">
+          <div class="field-group">
+            <label for="clientName">Tu nombre</label>
+            <input type="text" id="clientName" class="field-control" placeholder="Ej. Alejandro Mendoza" />
+          </div>
+
+          <div class="field-group">
+            <label for="clientZone">Zona / Fraccionamiento</label>
+            <select id="clientZone" class="field-control">
+              <option value="Club Campestre">Club Campestre</option>
+              <option value="El Campanario">El Campanario</option>
+              <option value="Juriquilla">Juriquilla</option>
+              <option value="Zibatá">Zibatá</option>
+              <option value="Jurica">Jurica</option>
+              <option value="Altozano">Altozano</option>
+              <option value="Cumbres del Lago">Cumbres del Lago</option>
+              <option value="El Refugio">El Refugio</option>
+              <option value="Balvanera">Balvanera</option>
+              <option value="Otra zona en Querétaro">Otra zona en Querétaro</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="clientTime">Disponibilidad preferida</label>
+            <select id="clientTime" class="field-control">
+              <option value="Esta semana (mañana)">Esta semana (mañana)</option>
+              <option value="Esta semana (tarde)">Esta semana (tarde)</option>
+              <option value="Sábado">Sábado</option>
+              <option value="Por acordar">Por acordar</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="clientPhone">Teléfono de contacto (opcional)</label>
+            <input type="tel" id="clientPhone" class="field-control" placeholder="442 000 0000" />
+          </div>
+
+          <div class="field-group">
+            <label for="clientNotes">Detalles del trabajo</label>
+            <textarea id="clientNotes" class="field-control" placeholder="Ej. Instalar 2 cerraduras inteligentes en puerta principal y acceso de servicio, más montaje de TV de 65 pulgadas en muro de concreto."></textarea>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-label">Vista previa del mensaje</div>
+            <div class="preview-text" id="messagePreview"></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold">Enviar por WhatsApp</button>
+            <button type="button" class="btn btn-navy" id="copySummaryBtn">Copiar resumen</button>
+          </div>
+          <div class="copy-feedback" id="copyFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <strong>PUNTO FINO</strong> · Instalaciones Residenciales de Alta Gama en Querétaro ·
+      WhatsApp: <a href="https://wa.me/524424262346" target="_blank" rel="noopener">442 426 2346</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const WHATSAPP_NUMBER = '524424262346';
+      const selectedServices = new Set();
+
+      const headerCount = document.getElementById('headerCount');
+      const selectedCountLabel = document.getElementById('selectedCountLabel');
+      const selectedEmptyMsg = document.getElementById('selectedEmptyMsg');
+      const selectedChips = document.getElementById('selectedChips');
+
+      const clientName = document.getElementById('clientName');
+      const clientZone = document.getElementById('clientZone');
+      const clientTime = document.getElementById('clientTime');
+      const clientPhone = document.getElementById('clientPhone');
+      const clientNotes = document.getElementById('clientNotes');
+      const messagePreview = document.getElementById('messagePreview');
+      const quoteForm = document.getElementById('quoteForm');
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          mobileDrawer.classList.toggle('open');
+        });
+        mobileDrawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => mobileDrawer.classList.remove('open'));
+        });
+      }
+
+      // Filtros de catálogo
+      const filterChips = document.querySelectorAll('.filter-chip');
+      const serviceCards = document.querySelectorAll('.service-card');
+
+      filterChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          filterChips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+
+          const filterValue = chip.getAttribute('data-filter');
+          serviceCards.forEach((card) => {
+            const cat = card.getAttribute('data-category');
+            card.style.display = (filterValue === 'todos' || cat === filterValue) ? '' : 'none';
+          });
+        });
+      });
+
+      function buildMessage() {
+        const nameVal = clientName.value.trim();
+        const zoneVal = clientZone.value;
+        const timeVal = clientTime.value;
+        const phoneVal = clientPhone.value.trim();
+        const notesVal = clientNotes.value.trim();
+
+        const servicesList = selectedServices.size
+          ? Array.from(selectedServices).map((s) => `- ${s}`).join('\n')
+          : '- Por definir / asesoría general';
+
+        let lines = [
+          'Hola PUNTO FINO, solicito una cotización residencial en Querétaro:',
+          ''
+        ];
+
+        if (nameVal) lines.push(`Nombre: ${nameVal}`);
+        lines.push(`Zona: ${zoneVal}`);
+        lines.push(`Disponibilidad: ${timeVal}`);
+        if (phoneVal) lines.push(`Teléfono: ${phoneVal}`);
+
+        lines.push('', 'Servicios de interés:', servicesList);
+
+        if (notesVal) {
+          lines.push('', 'Detalles:', notesVal);
+        }
+
+        return lines.join('\n');
+      }
+
+      function renderSelectedUI() {
+        const count = selectedServices.size;
+        headerCount.textContent = count;
+        selectedCountLabel.textContent = count;
+
+        selectedEmptyMsg.style.display = count === 0 ? 'block' : 'none';
+        selectedChips.innerHTML = '';
+
+        selectedServices.forEach((serviceName) => {
+          const chip = document.createElement('span');
+          chip.className = 'selected-chip';
+
+          const label = document.createElement('span');
+          label.textContent = serviceName;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', `Quitar ${serviceName}`);
+          removeBtn.textContent = '×';
+          removeBtn.addEventListener('click', () => toggleService(serviceName));
+
+          chip.appendChild(label);
+          chip.appendChild(removeBtn);
+          selectedChips.appendChild(chip);
+        });
+
+        document.querySelectorAll('.service-card').forEach((card) => {
+          const sName = card.getAttribute('data-service');
+          const btn = card.querySelector('.service-btn');
+          const isSelected = selectedServices.has(sName);
+
+          card.classList.toggle('selected', isSelected);
+          if (btn) {
+            btn.classList.toggle('is-added', isSelected);
+            btn.textContent = isSelected ? '✓ Agregado a cotización' : '+ Agregar a cotización';
+          }
+        });
+
+        messagePreview.textContent = buildMessage();
+      }
+
+      function toggleService(serviceName) {
+        if (selectedServices.has(serviceName)) {
+          selectedServices.delete(serviceName);
+        } else {
+          selectedServices.add(serviceName);
+        }
+        renderSelectedUI();
+      }
+
+      document.querySelectorAll('[data-toggle-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceName = btn.getAttribute('data-toggle-service');
+          toggleService(serviceName);
+        });
+      });
+
+      [clientName, clientZone, clientTime, clientPhone, clientNotes].forEach((el) => {
+        el.addEventListener('input', () => {
+          messagePreview.textContent = buildMessage();
+        });
+        el.addEventListener('change', () => {
+          messagePreview.textContent = buildMessage();
+        });
+      });
+
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = buildMessage();
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener');
+      });
+
+      copySummaryBtn.addEventListener('click', async () => {
+        const text = buildMessage();
+        try {
+          await navigator.clipboard.writeText(text);
+          copyFeedback.textContent = 'Resumen copiado al portapapeles.';
+        } catch (_) {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+          copyFeedback.textContent = 'Resumen copiado al portapapeles.';
+        }
+        setTimeout(() => {
+          copyFeedback.textContent = '';
+        }, 3000);
+      });
+
+      renderSelectedUI();
+    })();
+  </script>
+</body>
+</html> 
